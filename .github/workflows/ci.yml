@@ -1,0 +1,25 @@
+name: RTL Lint & Simulation CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Verilator and Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator iverilog
+
+      - name: Run Verilator static lint (-Wall)
+        run: make lint
+
+      - name: Run self-checking unit and integration testbenches
+        run: make test
